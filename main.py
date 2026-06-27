@@ -33,10 +33,10 @@ red_ship=pygame.transform.rotate(pygame.transform.scale(yellow_spaceship_image,(
 
 bg_image=pygame.transform.scale(pygame.image.load("SpaceshipFight\effects+images/bg.png"),(WIDTH,HEIGHT))
 
-def draw_window(red,yellow,red_bullets,yellow_bullets,red_health,yellow_health)
+def draw_window(red,yellow,red_bullets,yellow_bullets,red_health,yellow_health):
     win.blit((bg_image),(0,0))
     pygame.draw.rect(win,BLACK,BORDER)
-    red_health_text = HEALTH_FONT.render("Health: "+str(red_health),1,WHITE)
+    red_health_text = HEALTH_FONT.render("Health: "+str(red_health),1,WHITE)#render is to add text 
     yellow_health_text = HEALTH_FONT.render("Health: "+str(red_health),1,WHITE)
     win.blit(red_health_text,(WIDTH-red_health_text.get_width()-10,10))
     win.blit(yellow_health_text,(10,10))
@@ -50,11 +50,33 @@ def draw_window(red,yellow,red_bullets,yellow_bullets,red_health,yellow_health)
         pygame.draw.rect(win,YELLOW,bullet)
     pygame.display.update()
 
-def yellow_handle_movement():
+#to make yellow ship move
+def yellow_handle_movement(keys_pressed, yellow):
+    if keys_pressed[pygame.K_a]and yellow.x-VELOCITY>0:#left
+        yellow.x -= VELOCITY
+    if keys_pressed[pygame.K_d]and yellow.x+VELOCITY + yellow.width < BORDER.x:#right
+        yellow.x += VELOCITY
+    if keys_pressed[pygame.K_w]and yellow.y + VELOCITY >0:
+        yellow.y -= VELOCITY
+    if keys_pressed[pygame.K_s]and yellow.y + VELOCITY + yellow.height < HEIGHT.y:
+        yellow.y += VELOCITY
+
+#to make red ship move
+def red_handle_movement(keys_pressed, red):
+    if keys_pressed[pygame.K_LEFT]and red.x> BORDER.x+ BORDER.width:
+        red.x -= VELOCITY
+    if keys_pressed[pygame.K_RIGHT]and red.x> + red.width < WIDTH:
+        red.x += VELOCITY
+    if keys_pressed[pygame.K_UP]and red.y > 0:
+        red.y -= VELOCITY
+    if keys_pressed[pygame.K_DOWN]and red.y> + red.height < HEIGHT:
+        red.y += VELOCITY
+
+def handle_bullets(yellow_bullets,red_bullets,yellow,red):
     pass
 
-
-
+def draw_winner(text):
+    pass
 
 
 def main():
