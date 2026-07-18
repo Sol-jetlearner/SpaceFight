@@ -37,7 +37,7 @@ def draw_window(red,yellow,red_bullets,yellow_bullets,red_health,yellow_health):
     win.blit((bg_image),(0,0))
     pygame.draw.rect(win,BLACK,BORDER)
     red_health_text = HEALTH_FONT.render("Health: "+str(red_health),1,WHITE)#render is to add text 
-    yellow_health_text = HEALTH_FONT.render("Health: "+str(red_health),1,WHITE)
+    yellow_health_text = HEALTH_FONT.render("Health: "+str(yellow_health),1,WHITE)
     win.blit(red_health_text,(WIDTH-red_health_text.get_width()-10,10))
     win.blit(yellow_health_text,(10,10))
 
@@ -58,7 +58,7 @@ def yellow_handle_movement(keys_pressed, yellow):
         yellow.x += VELOCITY
     if keys_pressed[pygame.K_w]and yellow.y + VELOCITY >0:
         yellow.y -= VELOCITY
-    if keys_pressed[pygame.K_s]and yellow.y + VELOCITY + yellow.height < HEIGHT.y:
+    if keys_pressed[pygame.K_s]and yellow.y + yellow.height < HEIGHT-10:
         yellow.y += VELOCITY
 
 #to make red ship move
@@ -127,10 +127,32 @@ def main():
                 #press right control key to shoot 
                 if event.key == pygame.K_RCTRL and len(red_bullets)< MAX_BULLETS:
 
-                    bullet = pygame.Rect(red.x,red.y + red.height//-2 ,10,5)
+                    bullet = pygame.Rect(red.x,red.y + red.height//-2 ,20,15)
 
                     red_bullets.append(bullet)
                     BULLET_FIRESOUND.play()
+
+            if event.type == RED_HIT:
+                red_health -= 1
+                BULLET_HITSOUND.play()
+            if event.type == YELLOW_HIT:
+                yellow_health -=1
+                BULLET_HITSOUND.play()
+
+        winner_text=""
+        if red_health<=0:
+            winner_text="yellow ship wins"
+
+        if yellow_health<=0:
+            winner_text="red ship wins"
+        
+        if winner_text !="":
+            draw_winner(winner_text)
+            break
+        keys_pressed = pygame.key.get_pressed()
+        yellow_handle_movement(keys_pressed,yellow)
+        red_handle_movement(keys_pressed,red)
+        handle_bullets(yellow_bullets,red_bullets,yellow,red)
 
         draw_window(red,yellow,red_bullets, yellow_bullets,red_health, yellow_health)
     main()#calling main function
